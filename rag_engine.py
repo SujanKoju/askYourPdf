@@ -22,7 +22,7 @@ def create_rag_chain(file_path):
 
     qa = ConversationalRetrievalChain.from_llm(
         llm=ChatOpenAI(model="gpt-4o-mini"),
-        retriever=db.as_retriever(),
+        retriever=db.as_retriever(search_kwargs={"k": 2}),
         return_source_documents=True
     )
 
